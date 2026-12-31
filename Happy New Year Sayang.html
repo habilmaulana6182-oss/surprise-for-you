@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pages of Us — 2027</title>
+<meta name="claude:search" content="An interactive romantic digital love letter for New Year 2027. Open a wax-sealed envelope, read a letter, browse polaroid placeholders and wish cards, and watch a countdown. Blue watercolor botanical style.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600&family=Playfair+Display:wght@500;600&family=Lora:ital@0;1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--white:#F8FAFC;--mist:#DCE6ED;--powder:#B7CCDB;--water:#85AAC4;--dusty:#6D92B0;--peri:#8795C6;--corn:#5163AD;--indigo:#213673;--night:#182C5F;--ivory:#FBF7EC;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--night);font:17px/1.8 Lora,Georgia,serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{font:600 clamp(2.4rem,9vw,4.4rem)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--indigo);max-width:12em}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,7.5vw,3.4rem)}
+small,button,nav{font-family:Inter,sans-serif}
+.hand{font-family:"Dancing Script",cursive}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+section>*:not(.flora){position:relative;z-index:1}
+.flora{position:absolute;width:clamp(170px,34vw,440px);pointer-events:none;z-index:0;opacity:.9}
+.tr{top:-60px;right:-75px}.bl{bottom:-70px;left:-80px;rotate:180deg}
+#s2{background:radial-gradient(ellipse at 30% 30%,#fff9,transparent 55%),var(--powder)}
+#s3{background:radial-gradient(ellipse at 80% 20%,var(--mist),transparent 60%)}
+#s4{background:radial-gradient(ellipse at 20% 80%,var(--corn),transparent 60%),#49688c;color:var(--white)}
+#s4 h2{color:var(--white)}#s4 .flora{opacity:.45}
+#s5{background:linear-gradient(170deg,var(--white),var(--mist) 60%,var(--powder))}
+#s6{background:radial-gradient(ellipse at 50% 45%,var(--white) 25%,var(--mist) 55%,var(--water))}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.env{position:relative;width:min(330px,82vw);aspect-ratio:3/2;margin-top:44px;perspective:900px;filter:drop-shadow(0 22px 26px #21367366)}
+.env>*{position:absolute}
+.back,.front,.flap{inset:0}
+.back{background:#9bb4c9;border-radius:6px}
+.paper{left:7%;right:7%;top:8%;height:84%;background:var(--ivory);color:var(--indigo);z-index:2;padding-top:20px;font-size:1.7rem}
+.front{z-index:3;border-radius:6px;background:linear-gradient(32deg,#cddbe7 49.6%,transparent 50%),linear-gradient(-32deg,#dbe5ee 49.6%,transparent 50%)}
+.front::after{content:"";position:absolute;inset:45% 0 0;background:#e6edf4;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.flap{z-index:4;background:linear-gradient(#c3d5e4,#a9c1d6);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top}
+.seal{z-index:5;left:calc(50% - 34px);top:calc(62% - 38px);width:68px;height:68px;border:0;border-radius:47% 53% 50% 46%;background:radial-gradient(circle at 35% 30%,#8795C6,#5163AD 45%,#213673);box-shadow:inset 0 0 0 5px #ffffff30,0 4px 8px #18205f66;color:var(--white);font:italic 600 1.8rem "Cormorant Garamond",serif;cursor:pointer}
+.btn{background:var(--white);border:1px solid var(--indigo);color:var(--indigo);padding:14px 28px;min-height:48px;font-size:.78rem;font-weight:600;letter-spacing:.1em;cursor:pointer}
+.btn:hover{background:var(--indigo);color:var(--white)}
+:focus-visible{outline:2px solid var(--corn);outline-offset:4px}
+.lines p{font:italic 500 clamp(1.8rem,7vw,2.8rem)/1.35 "Cormorant Garamond",serif;color:var(--night)}
+.sheet{max-width:640px;text-align:left;background:var(--ivory);padding:48px clamp(24px,7vw,68px);box-shadow:0 26px 60px #21367333;border-block:3px double var(--water)}
+.sheet h3{width:60px;height:1px;background:var(--water);margin:26px auto}
+.grid{columns:2 220px;column-gap:28px;width:min(760px,100%)}
+.pol{break-inside:avoid;margin-bottom:32px;background:var(--white);color:var(--night);padding:12px 12px 16px;rotate:var(--r);box-shadow:0 14px 28px #0d1a3f66;transition:translate .35s}
+.pol:hover{translate:0 -6px}
+.ph{aspect-ratio:1;background:linear-gradient(150deg,var(--powder),var(--corn)) center/cover;color:var(--white);display:grid;place-items:center;font:.8rem Inter,sans-serif}
+.pol:nth-child(2) .ph{aspect-ratio:4/5}.pol:nth-child(3) .ph{aspect-ratio:4/3}
+.pol p{font:1.3rem "Dancing Script",cursive;margin-top:8px}
+.wishes{width:min(560px,100%)}
+.wish{display:flex;gap:20px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--water);color:var(--night);padding:18px 4px;text-align:left;font:500 1.4rem/1.35 "Cormorant Garamond",serif;cursor:pointer}
+.wish b{font:500 2.6rem "Playfair Display",serif;color:var(--corn)}
+.wish[aria-pressed=true]{background:#ffffffb0}
+.wish[aria-pressed=true]::after{content:"❀";margin-left:auto;color:var(--corn)}
+#count{position:fixed;z-index:30;top:calc(14px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;width:max-content;max-width:calc(100vw - 28px);padding:10px 16px;border:1px solid #21367333;border-radius:999px;background:rgba(248,250,252,.92);box-shadow:0 8px 24px #21367333;backdrop-filter:blur(10px);font:.82rem Inter,sans-serif;color:var(--indigo);font-variant-numeric:tabular-nums;text-align:center;pointer-events:none}
+nav{position:fixed;right:4px;top:50%;translate:0 -50%;z-index:10;display:none}
+nav a{display:block;width:20px;height:24px;background:radial-gradient(circle,var(--indigo) 3px,transparent 4px);opacity:.4}
+nav a.on{opacity:1}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;border-radius:30px;padding:8px 16px;letter-spacing:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}canvas{display:none}}
+body{touch-action:pan-y}
+#leaf{position:fixed;inset:0;z-index:11;visibility:hidden;pointer-events:none;background:linear-gradient(90deg,#B7CCDB,#F8FAFC 18%,#FBF7EC 70%,#DCE6ED);box-shadow:0 0 60px #182C5F66}
+.songs{width:min(460px,100%)}
+.songs a{display:block;color:var(--white);text-decoration:none;border-top:1px solid var(--water);padding:14px 4px;text-align:left}
+.songs a:hover{background:#ffffff1f}
+</style>
+</head>
+<body class="locked">
+<canvas id="dust"></canvas>
+<nav id="nav" aria-label="Adegan"></nav>
+<button class="btn" id="music" aria-pressed="false">♪ Musik: mati</button>
+
+<main>
+<section id="s1">
+  <small>A LITTLE SOMETHING FOR YOU</small>
+  <h1>Before Another Year Begins...</h1>
+  <p>There is something I want you to read.</p>
+  <p><b style="letter-spacing:.2em">THE PAGES OF US</b><br><i>An unfinished story, another beautiful year.</i></p>
+  <div class="env">
+    <div class="back"></div><div class="paper hand">Dewiku</div><div class="front"></div><div class="flap"></div>
+    <button class="seal" aria-label="Buka segel surat">HaDe</button>
+  </div>
+  <button class="btn" id="open">OPEN YOUR LETTER</button>
+</section>
+
+<section id="s2">
+  <div class="lines"><p>365 days.</p><p>Countless moments.</p><p>A thousand little things worth remembering.</p></div>
+  <p class="hand" style="font-size:3rem;color:var(--gold)">Dewiku</p>
+  <p><i>“2026 was a chapter. 2027 is another chance to write our story.”</i></p>
+</section>
+
+<section id="s3">
+  <article class="sheet">
+    <!-- EDIT SURAT DI SINI -->
+    <p class="hand" style="font-size:2.3rem">Hai sayang,</p>
+    <p>Nggak kerasa ya, udah mau ganti tahun lagi. Makasih udah nemenin hari-hariku dan selalu bikin hal-hal sederhana kerasa spesial.</p><h3></h3>
+    <p>Waktu ngelihat lagi 2026, aku keinget hal-hal kecil yang bikin tahun ini berarti. Mungkin nggak semua hari berjalan mulus, dan kadang kata-kata aja nggak cukup. Makasih udah sabar.</p><h3></h3>
+    <p>Kamu udah jadi tempat pulang paling nyaman, dan aku bersyukur kamu ada di ceritaku.</p><h3></h3>
+    <p>Di 2027, semoga semua rencana baik kita dilancarkan, dan kita tetap saling genggam apa pun situasinya.</p>
+    <p class="hand" style="font-size:1.8rem;text-align:right;margin-top:24px">Habil</p>
+  </article>
+</section>
+
+<section id="s4">
+  <h2>Fragments of Our Time.</h2>
+  <p><i>Some moments pass, but some stay with us forever.</i></p>
+  <div class="grid" id="gallery"></div>
+  <div class="songs">
+    <p class="hand" style="font-size:2rem">Lagu untuk kita</p>
+    <a target="_blank" rel="noopener" href="https://open.spotify.com/search/Every%20Summertime%20NIKI">♪ Every Summertime, NIKI</a>
+    <a target="_blank" rel="noopener" href="https://open.spotify.com/search/Rehat%20Kunto%20Aji">♪ Rehat, Kunto Aji</a>
+    <a target="_blank" rel="noopener" href="https://open.spotify.com/search/Until%20I%20Found%20You%20Stephen%20Sanchez">♪ Until I Found You, Stephen Sanchez</a>
+  </div>
+</section>
+
+<section id="s5">
+  <h2>Things I Wish for Us.</h2>
+  <p><i>For everything that awaits us.</i></p>
+  <div class="wishes" id="wishes"></div>
+</section>
+
+<section id="s6">
+  <h2>A New Chapter Begins.</h2>
+  <p style="max-width:30em"><i>The past was beautiful, the present is ours, and the future is waiting.</i></p>
+  <p style="max-width:30em">I don’t know what 2027 has prepared for us, but I hope we get to fill some of its pages together.</p>
+  <p class="hand" style="font-size:2.4rem;color:var(--indigo)">Happy New Year 2027.</p>
+  <p><i>In every passing year, there are little things worth keeping forever.</i></p>
+  <p id="count"></p>
+  <p class="hand" style="font-size:1.7rem">With love,<br>Habil.</p>
+  <button class="btn" id="secret">SATU KEJUTAN KECIL</button>
+  <p class="hand" id="note" style="font-size:1.6rem" hidden>I love you more than yesterday, less than tomorrow!</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* EDIT DI SINI: photo dan MUSIC boleh berupa nama file atau data URI */
+const PHOTOS=[
+ {photo:"Untuk Kamu/foto1.jpg.jpeg",date:"",text:""},
+ {photo:"Untuk Kamu/foto2.jpg.jpeg",date:"",text:""},
+ {photo:"Untuk Kamu/foto3.jpg.jpeg",date:"",text:""},
+ {photo:"Untuk Kamu/foto4.jpg.jpeg",date:"",text:""}];
+const MUSIC=["Untuk Kamu/lagu1.mp3.mp3","Untuk Kamu/lagu2.mp3.mp3","Untuk Kamu/lagu3.mp3.mp3"]; /* isi nama file MP3, mis. ["lagu1.mp3","lagu2.mp3","lagu3.mp3"] ; kosong = nada lembut buatan */
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anim=window.gsap&&!calm;
+
+/* bunga hortensia cat air */
+const rnd=(a,b)=>a+Math.random()*(b-a), BLUES=["#B7CCDB","#85AAC4","#6D92B0","#8795C6","#5163AD"];
+function hydrangea(){
+  let g='<path d="M150 150Q190 230 290 295M175 190Q120 230 100 290" fill="none" stroke="#6D92B0" stroke-width="3"/>';
+  [[215,225,35],[95,215,130],[235,120,-30]].forEach(([x,y,r])=>g+=`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0Q30-30 75 0Q30 30 0 0" fill="#85AAC4" opacity=".55"/>`);
+  for(let i=0;i<55;i++){const a=rnd(0,6.3),d=Math.sqrt(Math.random())*85,c=BLUES[i%5];
+    g+=`<g transform="translate(${150+Math.cos(a)*d} ${135+Math.sin(a)*d}) rotate(${rnd(0,90)})" fill="${c}" opacity=".6">${[0,90,180,270].map(r=>`<ellipse cx="11" rx="11" ry="8" transform="rotate(${r})"/>`).join("")}<circle r="2.5" fill="#F8FAFC"/></g>`}
+  return `<filter id="wc"><feTurbulence baseFrequency=".05" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><g filter="url(#wc)">${g}</g>`;
+}
+const art=hydrangea();
+all("section").forEach((s,i)=>(i==0||i==5?["tr","bl"]:[i%2?"bl":"tr"]).forEach(c=>s.insertAdjacentHTML("afterbegin",`<svg class="flora ${c}" viewBox="0 0 300 300" aria-hidden="true">${art}</svg>`)));
+
+PHOTOS.forEach((p,i)=>{
+  const f=document.createElement("figure");f.className="pol";f.style.setProperty("--r",[-3,2,-1.5,3][i%4]+"deg");
+  f.innerHTML='<div class="ph"></div><figcaption><p></p><small></small></figcaption>';
+  const ph=f.querySelector(".ph");
+  if(p.photo){ph.style.backgroundImage=`url("${p.photo}")`;ph.setAttribute("role","img");ph.setAttribute("aria-label",p.text)}else ph.textContent="Foto kita di sini";
+  f.querySelector("p").textContent=p.text;f.querySelector("small").textContent=p.date;
+  if(!p.text&&!p.date)f.querySelector("figcaption").hidden=true;
+  $("#gallery").append(f);
+});
+["More laughter, even on ordinary days.","More places to discover together.","More patience and understanding.","More reasons to be grateful.","More beautiful memories to keep."].forEach((t,i)=>{
+  const b=document.createElement("button");b.className="wish";b.innerHTML=`<b>0${i+1}</b><span>${t}</span>`;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");
+  $("#wishes").append(b);
+});
+
+all("section").forEach((s,i)=>{const a=document.createElement("a");a.href="#"+s.id;a.setAttribute("aria-label","Adegan "+(i+1));$("#nav").append(a)});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)all("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-50% 0px -50% 0px"});
+all("section").forEach(s=>spy.observe(s));
+
+let opened=false;
+function openLetter(){
+  if(opened)return;opened=true;
+  if(!playing)$("#music").click();
+  const done=()=>{document.body.classList.remove("locked");$("#nav").style.display="block";go(1);if(anim)reveal()};
+  if(!anim){$(".flap").style.display=$(".seal").style.display="none";done();return}
+  gsap.timeline({onComplete:done})
+    .to(".seal",{scale:1.35,opacity:0,rotate:25,duration:.6})
+    .to(".flap",{rotateX:180,duration:.9,ease:"power2.inOut"})
+    .set(".flap",{zIndex:1})
+    .to(".paper",{yPercent:-55,duration:1.1,ease:"power3.out"})
+    .to({},{duration:.8});
+}
+$("#open").onclick=$(".seal").onclick=openLetter;
+
+function reveal(){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from("#s2 p",{opacity:0,y:18,duration:1.2,stagger:.8,delay:.4});
+  [".sheet > *",".pol",".wish","#s6 > *:not([hidden]):not(.flora)"].forEach(q=>{
+    gsap.from(q,{opacity:0,duration:1.1,stagger:.15,scrollTrigger:{trigger:all(q)[0].parentNode,start:"top 70%"}});
+  });
+  gsap.from(".sheet",{rotateY:-18,transformOrigin:"left",transformPerspective:1200,duration:1.4,scrollTrigger:{trigger:"#s3",start:"top 70%"}});
+  all(".flora").forEach(f=>gsap.to(f,{y:-40,ease:"none",scrollTrigger:{trigger:f.parentNode,scrub:true}}));
+  gsap.to(".sheet",{y:-24,ease:"none",scrollTrigger:{trigger:"#s3",scrub:true}});
+}
+
+let audio,ctx,playing=false;
+$("#music").onclick=async()=>{
+  try{
+    if(MUSIC.length){
+      if(!audio){let n=0;audio=new Audio(MUSIC[0]);audio.onended=()=>{n=(n+1)%MUSIC.length;audio.src=MUSIC[n];audio.play()}}
+      playing?audio.pause():await audio.play()}
+    else{
+      if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();
+        [220,277.18,329.63,440].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),d=ctx.createGain();
+          o.frequency.value=f;g.gain.value=.018;l.frequency.value=.07+i*.03;d.gain.value=.014;
+          l.connect(d).connect(g.gain);o.connect(g).connect(ctx.destination);o.start();l.start()});
+      }
+      await (playing?ctx.suspend():ctx.resume());
+    }
+    playing=!playing;$("#music").textContent="♪ Musik: "+(playing?"nyala":"mati");$("#music").setAttribute("aria-pressed",playing);
+  }catch(e){$("#music").textContent="♪ Musik gagal diputar"}
+};
+$("#secret").onclick=()=>{$("#note").hidden=false;burst=90};
+
+const c=$("#dust"),x=c.getContext("2d");let burst=0,W,H;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener("resize",size);
+const make=()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.3+.08});
+const dots=Array.from({length:55},make);let extra=[];
+(function loop(){
+  x.clearRect(0,0,W,H);
+  while(burst>0){extra.push({...make(),y:-Math.random()*120,v:Math.random()*2+1.5,r:Math.random()*2.5+1});burst--}
+  [...dots,...extra].forEach(p=>{p.y+=p.v;x.fillStyle="rgba(81,99,173,.3)";x.beginPath();x.ellipse(p.x+Math.sin(p.y/40)*9,p.y,p.r*2.4,p.r*1.3,p.y/50,0,7);x.fill()});
+  dots.forEach(p=>{if(p.y>H)p.y=0});extra=extra.filter(p=>p.y<H+130);
+  requestAnimationFrame(loop);
+})();
+
+const target=Date.parse("2027-01-01T00:00:00+07:00");
+let party=false;
+(function tick(){
+  const d=target-Date.now();
+  if(d<=0){$("#count").textContent="Selamat datang, 2027!";if(!party&&opened){party=true;burst=120}}
+  else $("#count").textContent=`Menuju 2027: ${Math.floor(d/864e5)} hari ${Math.floor(d/36e5)%24} jam ${Math.floor(d/6e4)%60} menit ${Math.floor(d/1e3)%60} detik`;
+  setTimeout(tick,1000);
+})();
+
+/* balik halaman: tombol, geser jari, atau panah keyboard */
+const leaf=document.createElement("div");leaf.id="leaf";document.body.append(leaf);
+const pages=all("section");let turning=false,drag=null;
+const current=()=>pages.reduce((n,s,i)=>s.getBoundingClientRect().top<=innerHeight/2?i:n,0);
+function pose(dir,a){leaf.style.visibility="visible";leaf.style.transformOrigin=dir>0?"right":"left";leaf.style.transform=`perspective(1600px) rotateY(${dir*a}deg)`}
+function turn(o,to,dir,duration){return gsap.to(o,{a:to,duration,ease:"power2.inOut",onUpdate:()=>pose(dir,o.a)})}
+function go(i,from=90){
+  if(i<0||i>=pages.length||turning)return;
+  const dir=i>current()?1:-1,jump=()=>pages[i].scrollIntoView({behavior:"instant"});
+  if(!anim){jump();return}
+  turning=true;const o={a:from};
+  gsap.timeline({onComplete(){leaf.style.visibility="hidden";turning=false}}).add(turn(o,0,dir,.6*from/90)).add(jump).add(turn(o,90,-dir,.65));
+}
+pages.forEach((s,i)=>{
+  if(!i)return;
+  const b=document.createElement("button"),last=i===pages.length-1;
+  b.className="btn";b.textContent=last?"Baca dari awal":"Balik halaman →";b.onclick=()=>go(last?0:i+1);s.append(b);
+});
+addEventListener("touchstart",e=>{drag=opened&&!turning&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,p:0}:null},{passive:true});
+addEventListener("touchmove",e=>{
+  if(!drag)return;
+  const dx=e.touches[0].clientX-drag.x,dy=e.touches[0].clientY-drag.y;
+  if(!drag.dir){
+    if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    drag.dir=dx<0?1:-1;drag.to=current()+drag.dir;
+    if(drag.to<0||drag.to>=pages.length){drag=null;return}
+  }
+  drag.p=Math.max(0,Math.min(1,-dx*drag.dir/(innerWidth*.7)));
+  if(anim)pose(drag.dir,90*(1-drag.p));
+},{passive:true});
+function release(){
+  const d=drag;drag=null;
+  if(!d||!d.dir)return;
+  if(d.p>.3)go(d.to,90*(1-d.p));
+  else if(anim)turn({a:90*(1-d.p)},90,d.dir,.3).then(()=>leaf.style.visibility="hidden");
+}
+addEventListener("touchend",release);addEventListener("touchcancel",release);
+addEventListener("keydown",e=>{if(opened&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))go(current()+(e.key==="ArrowRight"?1:-1))});
+</script>
+</body>
+</html>
